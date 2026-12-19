@@ -1,0 +1,54 @@
+{
+  "name": "korvane-overlay",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Overlay da Korvane para jogos de PC. Teamfight Tactics e Path of Exile 2. Sem trapaça.",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc -b --pretty false",
+    "test": "tsx --test src/shared/identity.test.ts src/shared/recommend.test.ts src/shared/riot.test.ts src/shared/tft.test.ts src/shared/coach.test.ts src/shared/games.test.ts src/shared/poe.test.ts src/shared/passive.test.ts src/shared/passiveRoute.test.ts src/shared/update.test.ts src/shared/poeGuide.test.ts src/shared/poeDanger.test.ts src/shared/poeEndgame.test.ts src/shared/poePob.test.ts src/shared/i18n.test.ts",
+    "dist": "electron-vite build && electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "electron": "^39.2.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^5.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0"
+  },
+  "author": "Korvane Corporation",
+  "build": {
+    "appId": "br.com.korvane.overlay",
+    "productName": "Korvane Overlay",
+    "directories": {
+      "output": "dist",
+      "buildResources": "resources"
+    },
+    "files": [
+      "out/**",
+      "resources/**",
+      "package.json"
+    ],
+    "win": {
+      "icon": "resources/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "KorvaneOverlay-Setup.exe"
+    }
+  }
+}
